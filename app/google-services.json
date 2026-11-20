@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "555193551266",
+    "project_id": "proyectoappaverias",
+    "storage_bucket": "proyectoappaverias.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:555193551266:android:79ed3f7b63491804facafb",
+        "android_client_info": {
+          "package_name": "com.example.averiasagricolas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "555193551266-14ji5rq85pghcmshetqg37jot914m34h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.averiasagricolas",
+            "certificate_hash": "a916bf68472204f76cd889defaafb25f44feb458"
+          }
+        },
+        {
+          "client_id": "555193551266-cne31nmoc85ikkeabepoa9400eail985.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXVoj1pVnRq_2ido8jXR9NeZz7S3ae3t8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "555193551266-cne31nmoc85ikkeabepoa9400eail985.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
