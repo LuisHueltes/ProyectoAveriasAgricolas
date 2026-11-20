@@ -52,7 +52,6 @@ public class LoginActivity extends AppCompatActivity {
                 .build();
         mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
 
-        // Botón de Correo (Intenta registrar si no existe, o hace login directamente)
         btnLoginEmail.setOnClickListener(v -> {
             String nombre = etNombre.getText().toString().trim();
             String email = etEmail.getText().toString().trim();
@@ -69,14 +68,11 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void autenticarConCorreo(String email, String password, String nombre) {
-        // Primero intentamos iniciar sesión
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        // Si ya existía, guardamos datos y entramos
                         guardarUsuarioEnDB(nombre.isEmpty() ? "Usuario Agrícola" : nombre);
                     } else {
-                        // Si no existe el usuario, lo creamos automáticamente
                         mAuth.createUserWithEmailAndPassword(email, password)
                                 .addOnCompleteListener(createTask -> {
                                     if (createTask.isSuccessful()) {
@@ -113,7 +109,6 @@ public class LoginActivity extends AppCompatActivity {
         mAuth.signInWithCredential(credential)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        // Con Google cogemos el nombre de la cuenta automáticamente
                         String nombre = (nombreGoogle != null) ? nombreGoogle : "Usuario Google";
                         guardarUsuarioEnDB(nombre);
                     } else {
