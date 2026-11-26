@@ -1,57 +1,43 @@
 package com.example.averiasagricolas.view;
 
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.averiasagricolas.R;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.example.averiasagricolas.modelos.Maquinaria;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class MainActivity extends AppCompatActivity {
 
-    private EditText etNombreMaquina, etTipoMaquina, etMarcaModelo;
-    private Button btnGuardarMaquina;
-
-    private DatabaseReference databaseReference;
+    private TextView tvNombreUsuario;
+    private FloatingActionButton fabAgregarMaquina;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        databaseReference = FirebaseDatabase.getInstance("https://proyectoappaverias-default-rtdb.europe-west1.firebasedatabase.app").getReference();
+        mAuth = FirebaseAuth.getInstance();
 
-        etNombreMaquina = findViewById(R.id.etNombreMaquina);
-        etTipoMaquina = findViewById(R.id.etTipoMaquina);
-        etMarcaModelo = findViewById(R.id.etMarcaModelo);
-        btnGuardarMaquina = findViewById(R.id.btnGuardarMaquina);
+        tvNombreUsuario = findViewById(R.id.tvNombreUsuario);
+        fabAgregarMaquina = findViewById(R.id.fabAgregarMaquina);
 
-        btnGuardarMaquina.setOnClickListener(v -> guardarMaquinariaEnFirebase());
-    }
-
-    private void guardarMaquinariaEnFirebase() {
-        String nombre = etNombreMaquina.getText().toString().trim();
-        String tipo = etTipoMaquina.getText().toString().trim();
-        String marcaModelo = etMarcaModelo.getText().toString().trim();
-
-        if (nombre.isEmpty() || tipo.isEmpty() || marcaModelo.isEmpty()) {
-            Toast.makeText(this, "Por favor, completa los datos de la máquina", Toast.LENGTH_SHORT).show();
-            return;
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser != null) {
+            String nombre = currentUser.getDisplayName();
+            if (nombre == null || nombre.isEmpty()) {
+                nombre = currentUser.getEmail();
+            }
+            tvNombreUsuario.setText("Bienvenido, " + nombre);
         }
 
-        String idMaquina = databaseReference.child("maquinaria").push().getKey();
-
-        Maquinaria maquina = new Maquinaria(idMaquina, nombre, tipo, marcaModelo);
-
-        if (idMaquina != null) {
-            databaseReference.child("maquinaria").child(idMaquina).setValue(maquina)
-                    .addOnSuccessListener(aVoid -> Toast.makeText(MainActivity.this, "¡Máquina registrada con éxito en Realtime Database!", Toast.LENGTH_SHORT).show())
-                    .addOnFailureListener(e -> Toast.makeText(MainActivity.this, "Error al guardar: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-        }
+        fabAgregarMaquina.setOnClickListener(v -> {
+            Toast.makeText(MainActivity.this, "Sin implementar", Toast.LENGTH_SHORT).show();
+        });
     }
 }
